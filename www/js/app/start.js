@@ -46,6 +46,9 @@
     CB.loadEnv().then(() => CB.refresh());
     CB.loadHistory();
     CB.takeLink();
+    // "מרחוק": in a browser (the site's pictures, the tests) a pretend server stands in for Firebase
+    if (!CB.isNative()) CB.cloud.memory();
+    CB.startRemote();
     CB.onUpdate(() => {
       if (CB.sheetIs('update')) CB.renderSheet();
       else if (!ui.sheet && ui.tab === 'settings' && !CB.view()) CB.refresh();

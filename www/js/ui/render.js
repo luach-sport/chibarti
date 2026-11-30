@@ -21,7 +21,8 @@
     const name = CB.screenName(), V = current();
     if (name !== lastName && CB.views[lastName] && CB.views[lastName].leave) CB.views[lastName].leave();
     document.body.classList.toggle('no-tabs', !!v);
-    document.body.classList.toggle('chat', !v && ui.tab === 'text');
+    const onR = !!v && v.name === 'rchat';
+    document.body.classList.toggle('chat', (!v && ui.tab === 'text') || onR);
     main.classList.toggle('pushed', !!v);
     main.innerHTML = V.html();
     if (name !== lastName) { main.classList.remove('enter'); void main.offsetWidth; main.classList.add('enter'); }
@@ -32,8 +33,15 @@
     lastName = name;
     // the typing bar is kept when it's already there, so the keyboard doesn't close on every new message
     const onText = !v && ui.tab === 'text';
-    if (onText && document.getElementById('composer')) CB.views.composerUpdate();
+    const rc = document.getElementById('rcomposer');
+    if (onR) {
+      // the remote conversation's typing bar: kept while it's the same friend and the same "can write"
+      const key2 = v.uid + '|' + CB.views.rcomposer().length;
+      if (!rc || CB.$('#composer-root').dataset.r !== key2) { CB.$('#composer-root').innerHTML = CB.views.rcomposer(); CB.$('#composer-root').dataset.r = key2; }
+      CB.views.rcomposerBind();
+    } else if (onText && document.getElementById('composer')) CB.views.composerUpdate();
     else {
+      CB.$('#composer-root').dataset.r = '';
       CB.$('#composer-root').innerHTML = onText ? CB.views.composer() : '';
       if (onText && CB.views.text.restoreDraft) CB.views.text.restoreDraft();
     }
@@ -66,6 +74,7 @@
     const set = (tab, on) => { const b = document.querySelector('#tabs button[data-tab="' + tab + '"] .dot'); if (b) b.classList.toggle('on', !!on); };
     set('text', (L.textCount || 0) > (CB.state ? CB.state.readTexts : 0) && ui.tab !== 'text');
     set('cast', L.mirror && L.mirror.role !== 'none');
+    set('remote', CB.R && CB.R.unread() > 0 && !(ui.tab === 'remote' && !CB.view()));
     set('files', (L.transfers || []).some((t) => ['sending', 'receiving', 'asking', 'paused', 'interrupted'].indexOf(t.state) >= 0) && ui.tab !== 'files');
   };
 

@@ -3,7 +3,7 @@
   'use strict';
   const CB = (window.CB = window.CB || {});
 
-  CB.VERSION = window.CHIBARTI_VERSION || { version: '2.3', build: 'dev' };
+  CB.VERSION = window.CHIBARTI_VERSION || { version: '2.4', build: 'dev' };
   CB.APP_ID = 'com.luachsport.chibarti';
   CB.REPO = 'luach-sport/chibarti';
   CB.SITE_URL = 'https://luach-sport.github.io/chibarti/';
@@ -13,4 +13,7 @@
   CB.FEEDBACK_KEY = 'mc_9-ATPT_LPmYj188PGtCksaLh';
   CB.FEEDBACK_APP = 'chibarti';
   CB.NAME = 'חיברתי';
+  // "מרחוק" (through the internet): the developer's free Firebase project. The web key is public by design (it only
+  // names the project); what anyone may read or write is decided by the rules in firebase/firestore.rules.
+  CB.CLOUD = { apiKey: 'AIzaSyANhbOaf5zU8dcwugoTy8s6mvEw4IdrN8Y', projectId: 'my-internal-chat' };
 })();

@@ -37,6 +37,7 @@
 <link rel="stylesheet" href="css/files.css">
 <link rel="stylesheet" href="css/mirror.css">
 <link rel="stylesheet" href="css/chat.css">
+<link rel="stylesheet" href="css/remote.css">
 <link rel="stylesheet" href="css/nav.css">
 <link rel="stylesheet" href="css/sheets.css">
 <link rel="stylesheet" href="css/misc.css">
@@ -64,6 +65,10 @@
     <button type="button" data-action="tab" data-tab="text">
       <span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 9h8M8 13h5"/></svg><span class="dot" aria-hidden="true"></span></span>
       הודעות
+    </button>
+    <button type="button" data-action="tab" data-tab="remote">
+      <span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg><span class="dot" aria-hidden="true"></span></span>
+      מרחוק
     </button>
     <button type="button" data-action="tab" data-tab="settings">
       <span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg><span class="dot" aria-hidden="true"></span></span>
@@ -95,6 +100,11 @@
 <script src="js/link/scanner.js"></script>
 <script src="js/link/live.js"></script>
 <script src="js/link/room.js"></script>
+<script src="js/link/cloud.js"></script>
+<script src="js/link/remote-crypto.js"></script>
+<script src="js/link/remote-store.js"></script>
+<script src="js/link/remote.js"></script>
+<script src="js/link/remote-chat.js"></script>
 <script src="js/ui/toast.js"></script>
 <script src="js/ui/theme.js"></script>
 <script src="js/ui/render.js"></script>
@@ -108,6 +118,8 @@
 <script src="js/features/feedback-send.js"></script>
 <script src="js/features/share-app.js"></script>
 <script src="js/features/watch-pill.js"></script>
+<script src="js/features/remote-poll.js"></script>
+<script src="js/features/remote-image.js"></script>
 <script src="js/views/xfer.js"></script>
 <script src="js/views/home.js"></script>
 <script src="js/views/connect.js"></script>
@@ -118,6 +130,8 @@
 <script src="js/views/settings.js"></script>
 <script src="js/views/diag.js"></script>
 <script src="js/views/room.js"></script>
+<script src="js/views/remote.js"></script>
+<script src="js/views/rchat.js"></script>
 <script src="js/sheets/requests.js"></script>
 <script src="js/sheets/control.js"></script>
 <script src="js/sheets/connect.js"></script>
@@ -128,6 +142,7 @@
 <script src="js/sheets/update.js"></script>
 <script src="js/sheets/share-app.js"></script>
 <script src="js/sheets/xfer.js"></script>
+<script src="js/sheets/remote.js"></script>
 <script src="js/actions/nav.js"></script>
 <script src="js/actions/connect.js"></script>
 <script src="js/actions/files.js"></script>
@@ -135,6 +150,7 @@
 <script src="js/actions/text.js"></script>
 <script src="js/actions/settings.js"></script>
 <script src="js/actions/feedback.js"></script>
+<script src="js/actions/remote.js"></script>
 <script src="js/app/events.js"></script>
 <script src="js/app/start.js"></script>
 </body>

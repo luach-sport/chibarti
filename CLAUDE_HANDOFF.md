@@ -95,6 +95,25 @@ if Edge is missing). Exits 15 s after the window's heartbeat stops. Data: %AppDa
 Not done: installer/shortcuts (portable exe), code signing (SmartScreen asks once), multi-monitor control (main screen
 only), UAC/elevated windows can't be controlled (Windows blocks it), macOS/Linux builds.
 
+## "מרחוק" – through the internet (2.4)
+The one part that uses the internet: a sixth tab for phones that aren't nearby. JavaScript only (no native change, so
+it ships as an in-app update). Firebase project `my-internal-chat` (the owner's account hit its project limit; that
+project held an old chat test whose test rules expired in March 2026 and stays closed), Spark plan, reached with plain
+REST (`www/js/link/cloud.js`): anonymous sign-in (`accounts:signUp`, refresh with `securetoken`), Firestore documents.
+- Identity: an 8-digit code (`chibarti_codes/{code}` = uid, name, ECDH public key), created once, kept in
+  `chibarti/remote/me.json` with the private key (JWK) and the refresh token. Never logged.
+- Contacts: `req` (anyone may write one) → `ok` / `no`; each side writes `chibarti_allow/{me}/from/{them}` when it asks
+  or approves; the rules (`firebase/firestore.rules`) refuse every other note unless the receiver allowed the sender,
+  and only the owner can read/delete a mailbox `chibarti_inbox/{uid}/m/*`. Verified live against the real project.
+- Messages: `{x, r}` text or `{i (JPEG base64), w, h, x}` picture, sealed with AES-256-GCM under a key from
+  ECDH(P-256) + SHA-256 (`remote-crypto.js`); the server sees only from/to/time. Read notes are deleted; a `got` note
+  carries the ids for ✓✓. Conversations live only on the phone (`chat-{uid}.json`, pictures in `img/`).
+- Polling (`features/remote-poll.js`): 4 s in a conversation, 8 s on the tab, 30 s elsewhere, none in the background;
+  backs off on errors. Free quota (50k reads / 20k writes a day for the whole project) is the limit to watch.
+- Not done: notifications while the app is closed (needs a server to send FCM, e.g. the owner's Apps Script), screen
+  sharing and big files over the internet (needs native WebRTC + a TURN relay; Cloudflare's free 1,000 GB/month was
+  considered).
+
 ## Implemented
 Everything listed in README "מה יש באפליקציה": QR + PIN pairing with expiry and brute-force renewal, approval, trusted
 devices with per-device keys, nearby discovery (Wi-Fi Direct DNS-SD + LAN beacons), three network paths, auto-reconnect
@@ -135,7 +154,8 @@ Build: `BUILD_INSTRUCTIONS.md`. Tests: `TESTING_GUIDE.md`.
 
 ## Recommended next tasks
 1. Run the TESTING_GUIDE checklist on 2–3 real phones (old + new); fix what breaks (likely Wi-Fi Direct/OEM and codecs).
-2. Add a SPAKE2 (PAKE) handshake for PIN mode.
+2. "מרחוק": notifications when the app is closed; then screen sharing over the internet (native WebRTC `Link`).
+3. Add a SPAKE2 (PAKE) handshake for PIN mode.
 3. Send a whole folder (SAF tree) as one transfer; receive into a sub-folder.
 4. Optional tight A/V sync (small jitter buffer with render timestamps).
 5. Bluetooth-assisted discovery for phones where Wi-Fi Direct service discovery is unreliable.

@@ -8,4 +8,7 @@
 #tabs button .ic { position: relative; }
 #tabs .dot { position: absolute; top: 3px; left: 14px; width: 9px; height: 9px; border-radius: 5px; background: #E5484D; border: 2px solid var(--surface); display: none; }
 #tabs .dot.on { display: block; }
-#tabs button { min-width: 58px; }
+/* six tabs: they share the width (a 320 px phone too) */
+#tabs button { min-width: 0; flex: 1 1 0; }
+#tabs button .ic { width: 48px; }
+@media (max-width: 359px) { #tabs button { font-size: 10.5px; } #tabs button .ic { width: 42px; } #tabs .dot { left: 9px; } }

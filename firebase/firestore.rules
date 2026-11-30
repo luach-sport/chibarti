@@ -1,0 +1,42 @@
+rules_version = '2';
+
+// Firestore rules of the Firebase project "my-internal-chat", used by חיברתי's "מרחוק" tab.
+// Pasted in the Firebase console (Firestore → Rules). Only חיברתי's collections are open, each to its owner;
+// everything else in the project (an old chat test from March 2026) stays closed, as it was since its test rules ran out.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+
+    // A phone's permanent code → its account and public key. Read one by its code; never list them.
+    match /chibarti_codes/{code} {
+      function good() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['uid', 'name', 'pub', 'ts']) && d.uid == me()
+          && d.name is string && d.name.size() <= 60 && d.pub is string && d.pub.size() <= 200;
+      }
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn() && code.matches('^[0-9]{8}$') && good();
+      allow update: if signedIn() && resource.data.uid == me() && good();
+      allow delete: if signedIn() && resource.data.uid == me();
+    }
+
+    // Who I agreed to hear from. Only I write and read my own list.
+    match /chibarti_allow/{owner}/from/{other} {
+      allow read, write: if signedIn() && me() == owner;
+    }
+
+    // My mailbox. Only I read and delete it. Anyone may leave a connection request;
+    // anything else only someone I allowed. Notes are never changed after they're written.
+    match /chibarti_inbox/{owner}/m/{id} {
+      allow read, delete: if signedIn() && me() == owner;
+      allow update: if false;
+      allow create: if signedIn() && request.resource.data.from == me()
+        && request.resource.data.keys().hasOnly(['from', 't', 'ts', 'n', 'k', 'code', 'iv', 'c', 'ids'])
+        && (request.resource.data.t == 'req'
+            || exists(/databases/$(database)/documents/chibarti_allow/$(owner)/from/$(me())));
+    }
+  }
+}

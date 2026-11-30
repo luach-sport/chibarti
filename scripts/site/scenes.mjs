@@ -17,6 +17,7 @@ export const reset = () => {
   K.closeSheet();
   K.sim.reset();
   K.sim.S.env = null;
+  if (K.R) K.R.open = '';
   K.ui.stack = []; K.ui.tab = 'home'; K.ui.media = null; K.ui.picked = []; K.ui.filesSeg = 'send'; K.ui.hostFor = '';
   K.render();
   window.scrollTo(0, 0);
@@ -53,6 +54,28 @@ const SHARING_TO_PC = `K.sim.set({ mode: 'connected', host: { on: false }, devic
 
 const PC_LINK = `K.sim.set({ mode: 'connected', host: { on: false }, devices: [],
   link: { peerId: 'c1', name: 'מחשב Windows', model: 'Windows · Chrome', via: 'program', kind: 'pc', host: true, since: Date.now() - 380000, rtt: 9, state: 'active', trusted: true, quality: 'great' } });`;
+
+// "מרחוק": a code, friends (one waiting for my approval, one for his), and a conversation with a picture.
+const REMOTE = `const R = K.R, now = Date.now();
+  R.loaded = true; R.net = ''; R.busy = false;
+  R.me = { uid: 'me', code: '90612225', name: 'Galaxy A54', pub: 'BFakePublicKey', priv: {} };
+  R.contacts = [
+    { uid: 'a', name: 'דני כהן', code: '55556666', pub: 'x', st: 'ok', unread: 2, at: now - 9 * 864e5, last: { text: 'שולח לך את התמונות מהחתונה', ts: now - 60000, mine: false } },
+    { uid: 'b', name: 'אבא', code: '12123434', pub: 'x', st: 'ok', at: now - 30 * 864e5, last: { text: 'תודה, קיבלתי', ts: now - 864e5, mine: true } },
+    { uid: 'c', name: 'משה מהעבודה', code: '77778888', pub: 'x', st: 'in', at: now - 120000 },
+    { uid: 'd', name: 'יוסי', code: '99990000', pub: 'x', st: 'out', at: now - 3600e3 }];`;
+const RCHAT = `const c = document.createElement('canvas'); c.width = 900; c.height = 600; const g = c.getContext('2d');
+  const sky = g.createLinearGradient(0, 0, 0, 600); sky.addColorStop(0, '#7EC8E3'); sky.addColorStop(1, '#F6D58E'); g.fillStyle = sky; g.fillRect(0, 0, 900, 600);
+  g.fillStyle = '#FFE08A'; g.beginPath(); g.arc(650, 190, 80, 0, 7); g.fill();
+  g.fillStyle = '#4E8C6A'; g.beginPath(); g.moveTo(0, 600); g.lineTo(0, 420); g.quadraticCurveTo(250, 300, 470, 430); g.quadraticCurveTo(700, 330, 900, 450); g.lineTo(900, 600); g.fill();
+  K.rstore.putImg('p1', c.toDataURL('image/jpeg', 0.85).split(',')[1]);
+  R.contacts[0].unread = 0;
+  R.chat('a').then((l) => { l.length = 0; l.push(
+    { id: 'm1', mine: false, ts: now - 3600e3, text: 'היי! הגעתם בשלום?' },
+    { id: 'm2', mine: true, ts: now - 3500e3, text: 'כן, לפני רגע. איזה נוף יש פה', st: 'got' },
+    { id: 'p1', mine: false, ts: now - 120000, img: 'p1', w: 900, h: 600, text: 'שולח לך את התמונות מהחתונה' },
+    { id: 'm3', mine: true, ts: now - 30000, text: 'מהמם! תשלח עוד', st: 'sent' });
+    K.pushView({ name: 'rchat', uid: 'a' }); });`;
 
 // The computer page itself (www/pc/), at computer size, connected to this phone and showing its screen. Last, because
 // it leaves the phone page. Its font and icon are shared with the app (on the phone they're served from the app's root).
@@ -133,6 +156,10 @@ export const SCENES = [
     { id: '4', text: 'תודה! התחברתי', ts: Date.now() - 60000, mine: false, peer: 'Redmi Note 9' }];
     K.sim.set({ textCount: 4 }); ui.tab = 'text'; K.render(); K.startReply('4');`),
   scene('control-guide', SHARING_TO_PC + " K.state.ppOff = true; K.ui.env = { sdk: 33, release: '13', brand: 'samsung' }; K.sim.set({ control: { role: 'setup', error: '', addon: true, service: false, can: true } });", { wait: 900 }),
+  scene('remote-new', "K.R.me = null; K.R.contacts = []; K.R.loaded = true; ui.tab = 'remote'; K.render();", { wait: 500 }),
+  scene('remote', REMOTE + " ui.tab = 'remote'; K.render();", { wait: 600 }),
+  scene('remote-add', REMOTE + " ui.tab = 'remote'; K.render(); K.openSheet('r-add'); K.ui.form.code = '5555 6666'; K.renderSheet();", { wait: 700 }),
+  scene('rchat', REMOTE + " ui.tab = 'remote'; " + RCHAT, { wait: 1200 }),
   scene('diag', "ui.tab = 'settings'; K.render(); K.A['open-diag']();", { wait: 900 }),
   scene('settings', CONNECTED + ENV + " ui.tab = 'settings'; K.render();", { wait: 800 }),
   scene('known', KNOWN + " K.render();", { wait: 500 }),
