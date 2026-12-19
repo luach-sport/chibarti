@@ -1,0 +1,47 @@
+/* "מרחוק": my code, friends, requests, a conversation with pictures */
+.r-lead { font-size: 14px; margin: -6px 2px 0; }
+.r-me { padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.r-me .lbl { font-size: 13px; color: var(--muted); font-weight: 600; }
+.r-me .code { font-size: 34px; font-weight: 800; letter-spacing: 3px; color: var(--ink); line-height: 1.1; }
+.r-me .btn-row { width: 100%; }
+.r-name { border: 0; background: none; color: var(--muted); font-size: 13px; display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 0 6px; }
+.r-name b { color: var(--ink); }
+.r-start { padding: 20px 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.r-start h2 { margin: 0; font-size: 18px; }
+.r-start p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+.r-start .art { color: var(--primary); width: 150px; }
+.r-how { padding: 6px 14px; }
+.r-step { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.r-step:last-child { border-bottom: 0; }
+.r-step .n { flex: none; width: 26px; height: 26px; border-radius: 13px; background: var(--primary-soft); color: var(--primary-text); font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+.r-step .grow { flex: 1; min-width: 0; }
+.r-step .t { display: block; font-weight: 700; font-size: 14.5px; }
+.r-step .s { display: block; color: var(--muted); font-size: 13px; line-height: 1.5; margin-top: 2px; }
+.r-face { flex: none; width: 42px; height: 42px; border-radius: 21px; background: var(--primary-soft); color: var(--primary-text); font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center; }
+.r-contact .s { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.r-contact .grow { min-width: 0; }
+.r-unread { flex: none; min-width: 22px; height: 22px; border-radius: 11px; background: var(--primary); color: var(--on-primary); font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; padding: 0 6px; }
+.r-req .acts { display: flex; gap: 8px; }
+.empty.small { padding: 18px 10px; }
+.empty.small h2 { font-size: 16px; }
+.r-code-in { font-size: 24px; letter-spacing: 3px; text-align: center; font-weight: 700; }
+
+/* the conversation */
+.r-bar .r-face { width: 36px; height: 36px; font-size: 15px; }
+.r-bar h1 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.r-day { display: flex; justify-content: center; margin: 4px 0; }
+.r-day span { font-size: 11.5px; font-weight: 700; color: var(--muted); background: var(--inset); border-radius: 99px; padding: 3px 10px; }
+.msg.has-img .bubble { padding: 4px; }
+.msg.has-img .r-txt { display: block; padding: 6px 10px 4px; }
+.r-img { display: block; border: 0; padding: 0; border-radius: 14px; overflow: hidden; background: var(--inset); max-width: 100%; }
+.r-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.r-img.gone { opacity: .4; }
+.r-st { font-size: 11px; color: var(--muted); }
+.r-st.got { color: var(--primary-text); font-weight: 800; letter-spacing: -2px; }
+.r-st.fail { border: 0; background: var(--red-soft); color: var(--red-text); font-weight: 700; border-radius: 99px; min-height: 30px; padding: 0 10px; display: inline-flex; align-items: center; gap: 4px; }
+.r-big { overflow: hidden; border-radius: 18px; min-height: 220px; display: flex; align-items: center; justify-content: center; background: var(--inset); }
+.r-big img { display: block; width: 100%; height: auto; }
+/* the typing bar on a page without the bottom tabs */
+body.no-tabs #composer-root { bottom: env(safe-area-inset-bottom, 0px); }
+body.chat.no-tabs main#screen { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+.r-composer textarea:disabled { opacity: .6; }
